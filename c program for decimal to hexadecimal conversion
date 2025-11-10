@@ -1,0 +1,38 @@
+#include <stdio.h>
+#include <string.h>  
+#include <math.h>    
+#include <ctype.h>   
+long long hexadecimal_to_decimal(char hex[]) {
+    long long decimal_num = 0;
+    int length = strlen(hex);
+    int power = 0;
+    int i;
+    int hex_digit_value;
+    for (i = length - 1; i >= 0; i--) {
+        char current_char = toupper(hex[i]); 
+        if (current_char >= '0' && current_char <= '9') {
+            hex_digit_value = current_char - '0';
+        } else if (current_char >= 'A' && current_char <= 'F') {
+            hex_digit_value = current_char - 'A' + 10; 
+        } else {
+            printf("\n");
+            return -1; 
+        }
+        decimal_num += hex_digit_value * pow(16, power);
+        power++;
+    }
+ return decimal_num;
+}
+int main() {
+    char hex_input[20]; 
+    long long decimal_output;
+
+    printf( "(1A, FF, 2C5): ");
+    scanf("%s", hex_input);
+ decimal_output = hexadecimal_to_decimal(hex_input);
+ if (decimal_output != -1) {
+        printf("%s %lld\n", hex_input, decimal_output);
+    }
+
+    return 0;
+}
